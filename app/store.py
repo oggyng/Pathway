@@ -14,7 +14,8 @@ from sqlmodel import Field, Session, SQLModel, create_engine, select
 from app.data import WONG
 from app.models import ChatMessage, Job, Milestone, Profile, Skill
 
-DATABASE_URL = "sqlite:///./pathway.db"
+import os
+DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./pathway.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 
 

@@ -53,10 +53,9 @@ pathway-backend/
 
 ## Installation
 
-### Prerequisites
+### Option A — Local (uv)
 
-- Python 3.10+
-- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+**Prerequisites:** Python 3.10+, [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```bash
 # Install uv (Windows)
@@ -65,8 +64,6 @@ winget install astral-sh.uv
 # Install uv (macOS/Linux)
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
-
-### Steps
 
 ```bash
 # 1. Clone the repo
@@ -89,11 +86,47 @@ LLM_API_KEY=sk-your-key-here
 LLM_MODEL=gpt-4o-mini
 ```
 
-> Works with any OpenAI-compatible endpoint — OpenAI, Chutes AI, Ollama, etc. Just change `LLM_BASE_URL` and `LLM_MODEL` accordingly.
+> Works with any OpenAI-compatible endpoint — OpenAI, Chutes AI, Ollama, etc.
 
 ---
 
-## Running the Server
+### Option B — Docker
+
+**Prerequisites:** [Docker Desktop](https://www.docker.com/products/docker-desktop/)
+
+```bash
+# 1. Clone the repo
+git clone https://github.com/oggyng/Pathway.git
+cd Pathway
+
+# 2. Create your .env file
+copy .env.example .env      # Windows
+cp .env.example .env        # macOS/Linux
+```
+
+Fill in `.env` with your LLM credentials (same as above), then:
+
+```bash
+# Build and start
+docker compose up --build
+
+# Run in background
+docker compose up --build -d
+
+# Stop
+docker compose down
+```
+
+The database is stored in a Docker volume (`db-data`) and persists across restarts. To wipe it and re-seed:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+---
+
+## Running the Server (local)
 
 ```bash
 uv run uvicorn app.main:app --reload
